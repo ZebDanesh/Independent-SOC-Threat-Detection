@@ -1,0 +1,80 @@
+[
+  {
+    "rule_id": "SOC-01",
+    "severity": "high",
+    "title": "Authentication failure burst followed by success",
+    "subject": "lab-workstation-01/lab-user-01/192.0.2.10",
+    "start_utc": "2026-01-15T12:00:20Z",
+    "end_utc": "2026-01-15T12:03:00Z",
+    "event_ids": [
+      "EVT-001",
+      "EVT-002",
+      "EVT-003",
+      "EVT-004",
+      "EVT-005",
+      "EVT-006"
+    ],
+    "observation": "5 failures at first threshold crossing within five minutes; subsequent success for the same host/user/source.",
+    "next_step": "Verify sign-in context and approved activity; correlate endpoint and identity evidence. A success is not proof of compromise.",
+    "alert_id": "ALERT-001"
+  },
+  {
+    "rule_id": "SOC-02",
+    "severity": "high",
+    "title": "Unverified administrator-group change",
+    "subject": "lab-workstation-01/lab-user-04",
+    "start_utc": "2026-01-15T12:04:10Z",
+    "end_utc": "2026-01-15T12:04:10Z",
+    "event_ids": [
+      "EVT-017"
+    ],
+    "observation": "Synthetic membership change has no matching approved-change annotation.",
+    "next_step": "Verify actor, target group, independent change ticket and business authorization; escalate if unexplained.",
+    "alert_id": "ALERT-002"
+  },
+  {
+    "rule_id": "SOC-03",
+    "severity": "medium",
+    "title": "Large outbound connection",
+    "subject": "lab-workstation-01 -> 198.51.100.40",
+    "start_utc": "2026-01-15T12:05:40Z",
+    "end_utc": "2026-01-15T12:05:40Z",
+    "event_ids": [
+      "EVT-020"
+    ],
+    "observation": "12,500,000 outbound bytes; illustrative threshold 10,000,000.",
+    "next_step": "Check process, destination ownership, approved transfers and baseline; volume alone does not prove exfiltration.",
+    "alert_id": "ALERT-003"
+  },
+  {
+    "rule_id": "SOC-04",
+    "severity": "medium",
+    "title": "Repeated server errors",
+    "subject": "lab-web-01/203.0.113.22",
+    "start_utc": "2026-01-15T12:07:50Z",
+    "end_utc": "2026-01-15T12:09:11Z",
+    "event_ids": [
+      "EVT-023",
+      "EVT-024",
+      "EVT-025",
+      "EVT-026"
+    ],
+    "observation": "4 HTTP 5xx responses from one source within five minutes.",
+    "next_step": "Review application logs, deployment changes and request context; errors alone do not identify an exploit.",
+    "alert_id": "ALERT-004"
+  },
+  {
+    "rule_id": "SOC-05",
+    "severity": "medium",
+    "title": "Potential email impersonation",
+    "subject": "lab-mail-gateway",
+    "start_utc": "2026-01-15T12:10:00Z",
+    "end_utc": "2026-01-15T12:10:00Z",
+    "event_ids": [
+      "EVT-031"
+    ],
+    "observation": "Synthetic sender/claimed-domain mismatch and DMARC failure.",
+    "next_step": "Inspect headers and legitimate sender context, preserve evidence, and avoid opening untrusted content.",
+    "alert_id": "ALERT-005"
+  }
+]
